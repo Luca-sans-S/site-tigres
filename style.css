@@ -1,0 +1,559 @@
+:root {
+  --orange: #e0692b;
+  --blanc-casse: #f5f3ee;
+  --texte: #22292f;
+  --noir: #000000;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { overflow-anchor: none; }
+
+img { max-width: 100%; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--texte);
+  background: var(--noir);
+  padding-top: var(--h-nav-links, 55px);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--noir);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  transition: transform .35s cubic-bezier(.22,.8,.3,1);
+  will-change: transform;
+}
+.site-header.compact { transform: translateY(calc(-1 * var(--h-header-top, 151px))); }
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  background: var(--noir);
+}
+
+.header-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--noir);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo img {
+  height: 250px;
+  width: auto;
+  display: block;
+  margin: 0.5rem 0;
+}
+
+.nav-links {
+  background: var(--orange);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  list-style: none;
+  padding: 1rem;
+  margin-top: var(--h-header-top, 151px);
+}
+
+.nav-links a {
+  color: var(--noir);
+  text-decoration: none;
+  font-size: 1rem;
+  position: relative;
+  transition: color .2s ease;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -3px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s cubic-bezier(.22,.8,.3,1);
+}
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--blanc-casse); }
+.nav-links a:hover::after, .nav-links a:focus-visible::after { transform: scaleX(1); }
+
+/* ---------- Hero ---------- */
+.hero {
+  color: var(--blanc-casse);
+  padding: 2rem 0;              /* pas de marges latérales : l'image prend toute la largeur */
+}
+
+.hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 15rem 0 0;            /* espace pour passer sous le header */
+  margin-top: -150px;
+}
+
+.hero h1 {
+  font-size: 2.6rem;
+  line-height: 1.15;
+  margin-bottom: 0.3rem;
+}
+
+.en-deux {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 0 3rem;              /* les titres gardent leurs marges */
+  margin-top: 0;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-top: 4rem;
+}
+
+/* ---------- Formulaire de code ---------- */
+.code-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.code-form input,
+.code-form button {
+  padding: 0.7rem 1.2rem;
+  border-radius: 4px;
+  border: none;
+  font-size: 1rem;
+}
+.code-form button {
+  background: var(--orange);
+  cursor: pointer;
+}
+#erreur { color: #ff6b6b; min-height: 1.2em; }
+
+/* ---------- Collection ---------- */
+.collection {
+  color: var(--blanc-casse);
+  padding: 2rem 3rem;
+  text-align: center;
+}
+
+.collection h3 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--orange);
+  padding: 2rem 3rem;
+  color: var(--noir);
+}
+
+.carte-wrapper {
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Tablette ---------- */
+@media (max-width: 900px) {
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 0.6rem 1.4rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .logo img { height: 90px; }
+
+  .hero { padding: 0rem 0 2rem; }
+  .hero h1 { font-size: 1rem; }
+
+  .hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: calc(-1 * var(--h-nav-links, 55px)) 0 0;   /* annule le padding-top du body */
+    
+  }
+  .en-deux {
+    gap: 2.5rem;
+    padding: 0 1rem;
+    margin-top: 2rem;
+  }
+
+  .hero-actions {
+    justify-content: center;
+    padding-top: 2rem;
+  }
+
+  .collection { padding: 2rem 1rem; }
+
+  .site-footer { padding: 1.5rem 1rem; }
+  .carte-wrapper h3 { text-align: center; font-size: 1rem; }
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 480px) {
+  .logo img { height: 70px; }
+  .nav-links { gap: 0.5rem 1rem; }
+  .nav-links a { font-size: 0.85rem; }
+  .hero h1 { font-size: 1.6rem; }
+}
+
+
+/* ---------- Progression et statistiques ---------- */
+.progression {
+  color: var(--blanc-casse);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+.progression h2 { font-size: 1.8rem; margin-bottom: 1.2rem; }
+.progression h3 { margin: 1.5rem 0 1rem; }
+.tableau-progression {
+  max-width: 650px;
+  margin: 0 auto;
+  border: 1px solid #444;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #151515;
+}
+.tableau-ligne {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  color: var(--blanc-casse);
+}
+#table-blackjack-status, #table-roulette-status { color: #63d98b; font-weight: 700; }
+.stats-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: .8rem;
+}
+.stats-grille > div {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: 1rem .5rem;
+  border-radius: 10px;
+  background: #171717;
+  border: 1px solid #333;
+}
+.stats-grille strong { color: var(--orange); font-size: 1.7rem; }
+.stats-grille span { color: #ccc; font-size: .9rem; }
+.collection-aide { color: #aaa; margin: -0.5rem 0 1rem; }
+
+/* ---------- Cartes Innovation ---------- */
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.carte-innovation {
+  min-width: 0;
+  overflow: hidden;
+  border: 2px solid #555;
+  border-radius: 12px;
+  background: rgba(0,0,0,.35);
+  padding: .55rem;
+}
+.carte-innovation img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 5;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 7px;
+}
+.dos-carte, .image-manquante {
+  aspect-ratio: 3 / 5;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #242424, #090909);
+  color: #777;
+  font-size: 2rem;
+  font-weight: 800;
+}
+.carte-innovation.verrouillee { opacity: .68; }
+.rarete-commune.obtenue { border-color: #19b75b; }
+.rarete-rare.obtenue { border-color: #3188ff; }
+.rarete-légendaire.obtenue { border-color: #f5c518; }
+.rarete-spéciale.obtenue {
+  border-color: transparent;
+  background:
+    linear-gradient(#0d0d0d, #0d0d0d) padding-box,
+    linear-gradient(135deg, #ff3b3b, #ff9f1c, #ffe74c, #3ddc84, #2ec4ff, #5b6cff, #c04bff) border-box;
+  box-shadow: 0 0 16px rgba(255,255,255,.2);
+}
+
+@media (max-width: 480px) {
+  .cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+  .progression { padding: 1.5rem .8rem; }
+}
+
+
+/* Accès au Blackjack : ajout fonctionnel, sans modifier la charte du site. */
+#btn-blackjack-site {
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+#btn-blackjack-site:hover { filter: brightness(1.08); }
+
+
+
+
+/* =====================================================================
+   Boutons (ex-« tout-reset » + accès aux jeux)
+   ===================================================================== */
+.tout-reset {
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: 4px;
+  background: var(--orange);
+  color: var(--noir);
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 1.5rem 0.5rem 0;
+  transition: transform .2s cubic-bezier(.22,.8,.3,1), filter .2s ease, box-shadow .2s ease;
+}
+@media (hover: hover) {
+  .tout-reset:hover, .code-form button:hover, .bj-boutons button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 6px 18px rgba(224,105,43,.35);
+  }
+}
+.tout-reset:active, .code-form button:active, .bj-boutons button:active:not(:disabled) { transform: translateY(0) scale(.97); }
+.tout-reset:focus-visible, .code-form button:focus-visible, .bj-boutons button:focus-visible,
+.filtre:focus-visible, #tri-cartes:focus-visible, .carte-innovation:focus-visible, .vis-nav:focus-visible, .vis-fermer:focus-visible {
+  outline: 2px solid var(--blanc-casse);
+  outline-offset: 3px;
+}
+.code-form button { transition: transform .2s cubic-bezier(.22,.8,.3,1), filter .2s ease, box-shadow .2s ease; }
+#btn-blackjack-site, #btn-roulette-site { font-weight: 700; }
+#erreur:not(:empty), #bj-resultat:not(:empty), #roue-resultat:not(:empty) { animation: apparition .35s cubic-bezier(.22,.8,.3,1); }
+@keyframes apparition { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* =====================================================================
+   Collection : outils de tri / filtres
+   ===================================================================== */
+.outils-collection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem 1.4rem;
+  max-width: 1100px;
+  margin: 1.2rem auto 0;
+  padding: .9rem 1.1rem;
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 12px;
+  text-align: left;
+}
+.outil-tri { display: flex; align-items: center; gap: .6rem; color: #ccc; font-size: .95rem; }
+#tri-cartes {
+  background: #0d0d0d;
+  color: var(--blanc-casse);
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: .5rem .7rem;
+  font: inherit;
+  max-width: 100%;
+  cursor: pointer;
+  transition: border-color .2s ease;
+}
+#tri-cartes:hover { border-color: var(--orange); }
+.outil-filtres { display: flex; flex-wrap: wrap; gap: .5rem; }
+.filtre {
+  --c: #999;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .45rem .85rem;
+  border: 1px solid #444;
+  border-radius: 999px;
+  background: #0d0d0d;
+  color: #ccc;
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s cubic-bezier(.22,.8,.3,1);
+}
+.filtre::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--c); }
+.filtre-commune { --c: #19b75b; }
+.filtre-rare { --c: #3188ff; }
+.filtre-légendaire { --c: #f5c518; }
+.filtre-spéciale { --c: #c04bff; }
+.filtre:hover { border-color: var(--c); }
+.filtre:active { transform: scale(.95); }
+.filtre[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--noir); font-weight: 700; }
+.filtre[aria-pressed="true"]::before { background: var(--noir); }
+.outil-check { display: flex; align-items: center; gap: .5rem; color: #ccc; font-size: .95rem; cursor: pointer; }
+.outil-check input { accent-color: var(--orange); width: 1rem; height: 1rem; }
+.outil-compte { flex-basis: 100%; text-align: center; color: #888; font-size: .85rem; min-height: 1.2em; }
+.collection-vide { color: #888; margin-top: 2rem; }
+
+/* =====================================================================
+   Cartes : rendu, survol, apparition, nouvelle carte
+   ===================================================================== */
+.carte-innovation {
+  position: relative;
+  transition: transform .3s cubic-bezier(.22,.8,.3,1), box-shadow .3s ease, opacity .3s ease;
+}
+.carte-innovation[hidden] { display: none; }
+button.carte-innovation {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+button.carte-innovation::after {            /* reflet qui traverse la carte au survol */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  button.carte-innovation:hover { transform: translateY(-6px) scale(1.03); z-index: 1; }
+  button.carte-innovation:hover::after { transform: translateX(120%); transition: transform .7s ease; }
+  .rarete-commune.obtenue:hover { box-shadow: 0 10px 26px rgba(25,183,91,.35); }
+  .rarete-rare.obtenue:hover { box-shadow: 0 10px 26px rgba(49,136,255,.4); }
+  .rarete-légendaire.obtenue:hover { box-shadow: 0 10px 28px rgba(245,197,24,.45); }
+  .rarete-spéciale.obtenue:hover { box-shadow: 0 10px 30px rgba(255,255,255,.35); }
+}
+button.carte-innovation:active { transform: scale(.98); }
+.carte-innovation img { background: #0d0d0d; }
+.carte-innovation.entree { animation: carte-entree .5s cubic-bezier(.22,.8,.3,1) backwards; animation-delay: calc(var(--i, 0) * 28ms); }
+@keyframes carte-entree { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+.carte-innovation.nouvelle { animation: carte-nouvelle 1.4s cubic-bezier(.22,.8,.3,1); z-index: 2; }
+@keyframes carte-nouvelle {
+  0%   { transform: scale(.6) rotateY(90deg); opacity: 0; }
+  40%  { transform: scale(1.12) rotateY(0); opacity: 1; box-shadow: 0 0 0 0 rgba(255,255,255,.7); }
+  100% { transform: scale(1); box-shadow: 0 0 0 28px rgba(255,255,255,0); }
+}
+
+/* =====================================================================
+   Visionneuse (carte en grand)
+   ===================================================================== */
+html:has(dialog.visionneuse[open]) { overflow: hidden; }
+.visionneuse {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: none;
+  background: transparent;
+  color: var(--blanc-casse);
+  overflow: hidden;
+}
+.visionneuse[open] { display: flex; align-items: center; justify-content: center; gap: 1rem; animation: vis-in .3s cubic-bezier(.22,.8,.3,1); }
+.visionneuse.ferme { animation: vis-out .2s ease forwards; }
+.visionneuse::backdrop { background: rgba(0,0,0,.88); backdrop-filter: blur(4px); animation: vis-fond .3s ease; }
+.visionneuse.ferme::backdrop { animation: vis-fond .2s ease reverse forwards; }
+@keyframes vis-in { from { opacity: 0; transform: scale(.94); } }
+@keyframes vis-out { to { opacity: 0; transform: scale(.96); } }
+@keyframes vis-fond { from { opacity: 0; } }
+.vis-cadre {
+  --c: #555;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .8rem;
+  max-width: min(92vw, 560px);
+  min-width: 0;
+}
+.vis-cadre.rarete-commune { --c: #19b75b; }
+.vis-cadre.rarete-rare { --c: #3188ff; }
+.vis-cadre.rarete-légendaire { --c: #f5c518; }
+.vis-cadre.rarete-spéciale { --c: #c04bff; }
+.vis-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 7.5rem);
+  max-height: calc(100dvh - 7.5rem);
+  object-fit: contain;
+  border-radius: 12px;
+  border: 3px solid var(--c);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--c) 45%, transparent);
+  background: #0d0d0d;
+}
+.vis-cadre figcaption { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; justify-content: center; text-align: center; }
+.vis-badge {
+  padding: .2rem .7rem;
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--noir);
+  font-size: .8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.vis-nom { font-size: 1.05rem; }
+.vis-fermer, .vis-nav {
+  border: 1px solid #444;
+  background: rgba(21,21,21,.85);
+  color: var(--blanc-casse);
+  border-radius: 50%;
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color .2s ease, color .2s ease, transform .2s cubic-bezier(.22,.8,.3,1);
+}
+.vis-fermer { position: absolute; top: 1rem; right: 1rem; width: 2.8rem; height: 2.8rem; font-size: 1.8rem; z-index: 1; }
+.vis-nav { flex: none; width: 3rem; height: 3rem; font-size: 2rem; padding-bottom: .2rem; }
+.vis-nav[hidden] { display: none; }
+@media (hover: hover) {
+  .vis-fermer:hover, .vis-nav:hover { background: var(--orange); color: var(--noir); transform: scale(1.08); }
+}
+@media (max-width: 600px) {
+  .visionneuse { padding: .5rem; gap: .3rem; }
+  .vis-nav { width: 2.4rem; height: 2.4rem; font-size: 1.6rem; }
+  .outils-collection { padding: .8rem; }
+  .outil-tri { flex-direction: column; align-items: stretch; width: 100%; }
+}
+
+/* =====================================================================
+   Accessibilité : mouvement réduit
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Liens de téléchargement du bloc d'accueil */
+.en-deux > a { color: var(--orange); }
+.en-deux > a:hover, .en-deux > a:focus-visible { color: var(--blanc-casse); }
+
+/* Paragraphe d'explication de l'accueil */
+.explication { max-width: 40rem; line-height: 1.55; color: #ddd; }

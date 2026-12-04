@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les tigres – Roulette</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="roulette.css">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preload" as="image" href="images/griffures.png" fetchpriority="high">
+<script>
+  // Accès uniquement depuis le bouton du site (le drapeau reste valable pour l'onglet : un rechargement ne renvoie pas à l'accueil).
+  if (sessionStorage.getItem("tigres-roue-entree") !== "1") {
+    window.location.replace("classique.html#blackjack-acces");
+  }
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <div class="header-top">
+      <a href="classique.html" class="logo">
+        <img src="images/logo.png" alt="Les tigres" width="800" height="640" fetchpriority="high" decoding="async">
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="classique.html">Version classique</a></li>
+      <li><a href="sans_bug.html">Version sans les bugs visuels</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <section id="accueil" class="hero">
+    <img src="images/griffures.png" alt="Les tigres" class="hero-image" width="2146" height="733" fetchpriority="high" decoding="async">
+    <div class="en-deux">
+      <h1>Roulette</h1>
+    </div>
+  </section>
+
+  <section class="roulette" id="roulette">
+    <div class="roue-zone">
+      <div class="roue-pointeur" aria-hidden="true"></div>
+      <div class="roue-plateau" id="roue-plateau"></div>
+      <div class="roue-moyeu" aria-hidden="true">TIGRES</div>
+    </div>
+    <div class="roue-boutons">
+      <button type="button" id="roue-lancer">Lancer la roue</button>
+    </div>
+    <p id="roue-resultat" role="status" aria-live="polite"></p>
+    <p id="roue-info" class="roue-info"></p>
+    <ul class="roue-legende" id="roue-legende"></ul>
+  </section>
+
+  <section class="progression" id="progression">
+    <h2>Progression du joueur</h2>
+    <div class="tableau-progression">
+      <div class="tableau-ligne">
+        <strong>Table de Blackjack</strong>
+        <span id="table-blackjack-status">Débloquée</span>
+      </div>
+      <div class="tableau-ligne">
+        <strong>Roulette</strong>
+        <span id="table-roulette-status">Débloquée</span>
+      </div>
+    </div>
+    <h3>Statistiques Roulette</h3>
+    <div class="stats-grille">
+      <div><strong id="stat-roue-parties">0</strong><span>Parties</span></div>
+      <div><strong id="stat-roue-communes">0</strong><span>Communes</span></div>
+      <div><strong id="stat-roue-rares">0</strong><span>Rares</span></div>
+      <div><strong id="stat-roue-legendaires">0</strong><span>Légendaires</span></div>
+      <div><strong id="stat-roue-rien">0</strong><span>Rien</span></div>
+    </div>
+  </section>
+
+  <section class="collection" id="collection">
+    <h3>Ma collection</h3>
+    <p class="collection-aide">Les cartes sont révélées lorsqu'elles sont obtenues. Les doublons sont impossibles.</p>
+    <div id="cartes" class="cartes"></div>
+    <button id="tout-debloquer" type="button" class="tout-reset">Tout débloquer</button>
+    <button id="reset" class="tout-reset" type="button">Réinitialiser ma collection</button>
+  </section>
+
+  <footer class="site-footer">
+    <div class="carte-wrapper">
+      <h3>Fait par Les tigres - Du 03 décembre 16h39 au 04 décembre 08h01</h3>
+    </div>
+  </footer>
+
+  <script src="collection.js"></script>
+  <script src="galerie.js"></script>
+  <script src="main.js"></script>
+  <script src="roulette.js"></script>
+</body>
+</html>

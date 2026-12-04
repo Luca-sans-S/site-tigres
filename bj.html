@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les tigres – Blackjack</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="blackjack.css">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preload" as="image" href="images/griffures.png" fetchpriority="high">
+<script>
+  if (sessionStorage.getItem("tigres-bj-entree") !== "1") {
+    window.location.replace("classique.html#blackjack-acces");
+  } else {
+    sessionStorage.removeItem("tigres-bj-entree");
+  }
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <div class="header-top">
+      <a href="classique.html" class="logo">
+        <img src="images/logo.png" alt="Les tigres" width="800" height="640" fetchpriority="high" decoding="async">
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="classique.html">Version classique</a></li>
+      <li><a href="sans_bug.html">Version sans les bugs visuels</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <section id="accueil" class="hero">
+    <img src="images/griffures.png" alt="Les tigres" class="hero-image" width="2146" height="733" fetchpriority="high" decoding="async">
+    <div class="en-deux">
+      <h1>Blackjack</h1>
+    </div>
+  </section>
+
+  <section class="blackjack" id="blackjack">
+    <div class="bj-zone">
+      <h3>Croupier : <span id="bj-score-croupier">0</span></h3>
+      <div class="bj-main" id="bj-croupier"></div>
+    </div>
+
+    <div class="bj-zone">
+      <h3>Toi : <span id="bj-score-joueur">0</span></h3>
+      <div class="bj-main" id="bj-joueur"></div>
+    </div>
+
+    <div class="bj-boutons">
+      <button type="button" id="bj-tirer">Tirer</button>
+      <button type="button" id="bj-rester">Rester</button>
+      <button type="button" id="bj-nouvelle">Nouvelle partie</button>
+    </div>
+    <p id="bj-resultat" role="status"></p>
+  </section>
+
+  <section class="progression" id="progression">
+    <h2>Progression du joueur</h2>
+    <div class="tableau-progression">
+      <div class="tableau-ligne">
+        <strong>Table de Blackjack</strong>
+        <span id="table-blackjack-status">Débloquée</span>
+      </div>
+      <div class="tableau-ligne">
+        <strong>Roulette</strong>
+        <span id="table-roulette-status">Débloquée</span>
+      </div>
+    </div>
+    <h3>Statistiques Blackjack</h3>
+    <div class="stats-grille">
+      <div><strong id="stat-bj-parties">0</strong><span>Parties</span></div>
+      <div><strong id="stat-bj-victoires">0</strong><span>Victoires</span></div>
+      <div><strong id="stat-bj-defaites">0</strong><span>Défaites</span></div>
+      <div><strong id="stat-bj-egalites">0</strong><span>Égalités</span></div>
+      <div><strong id="stat-bj-serie">0</strong><span>Série actuelle</span></div>
+      <div><strong id="stat-bj-record">0</strong><span>Meilleure série</span></div>
+      <div><strong id="stat-bj-naturels">0</strong><span>Blackjacks naturels</span></div>
+    </div>
+    <h3>Quêtes Blackjack</h3>
+    <div class="tableau-progression">
+      <div class="tableau-ligne"><strong>Série de victoires</strong><span id="quete-serie">0/5 victoires consécutives</span></div>
+      <div class="tableau-ligne"><strong>Victoires cumulées</strong><span id="quete-victoires">0/50 victoires cumulées</span></div>
+    </div>
+  </section>
+
+  <section class="collection" id="collection">
+    <h3>Ma collection</h3>
+    <p class="collection-aide">Les cartes sont révélées lorsqu'elles sont obtenues. Les doublons sont impossibles.</p>
+    <div id="cartes" class="cartes"></div>
+    <button id="tout-debloquer" type="button" class="tout-reset">Tout débloquer</button>
+    <button id="reset" class="tout-reset" type="button">Réinitialiser ma collection</button>
+  </section>
+
+  <footer class="site-footer">
+    <div class="carte-wrapper">
+      <h3>Fait par Les tigres - Du 03 décembre 16h39 au 04 décembre 08h01</h3>
+    </div>
+  </footer>
+
+  <script src="collection.js"></script>
+  <script src="galerie.js"></script>
+  <script src="main.js"></script>
+  <script src="blackjack.js"></script>
+</body>
+</html>

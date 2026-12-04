@@ -1,0 +1,111 @@
+/* ---------- Roulette ---------- */
+.roulette {
+  color: var(--blanc-casse);
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.roue-zone {
+  position: relative;
+  width: min(86vw, 420px);
+  aspect-ratio: 1;
+  margin: 1.5rem auto 0;
+}
+
+/* Le plateau tourne (transform seul = fluide, géré par le GPU). */
+.roue-plateau {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 6px solid var(--orange);
+  background: #0d0d0d;
+  box-shadow: 0 0 0 4px #000, 0 12px 40px rgba(224,105,43,.25);
+  overflow: hidden;
+  transform: rotate(0deg);
+  transition: transform var(--duree, 5.4s) cubic-bezier(.16,.62,.08,1);
+  will-change: transform;
+}
+.roue-plateau svg { display: block; width: 100%; height: 100%; }
+.roue-plateau.en-cours { will-change: transform; }
+
+.case { stroke: #0d0d0d; stroke-width: .8; }
+.case-commune-a { fill: #19b75b; }
+.case-commune-b { fill: #128c46; }
+.case-rare { fill: #3188ff; }
+.case-légendaire { fill: #f5c518; }
+.case-rien { fill: #2a2a2a; }
+
+.roue-moyeu {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 22%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #000;
+  border: 4px solid var(--orange);
+  color: var(--orange);
+  font-size: clamp(.55rem, 2.2vw, .8rem);
+  font-weight: 800;
+  letter-spacing: .05em;
+}
+
+/* Pointeur fixe en haut de la roue */
+.roue-pointeur {
+  position: absolute;
+  top: -14px; left: 50%;
+  width: 0; height: 0;
+  transform: translateX(-50%);
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 30px solid var(--blanc-casse);
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,.7));
+  z-index: 2;
+}
+.roue-pointeur.tic { animation: tic .35s ease-out; }
+@keyframes tic { 30% { transform: translateX(-50%) rotate(-14deg); } 100% { transform: translateX(-50%); } }
+
+.roue-boutons { display: flex; justify-content: center; margin-top: 2rem; }
+.roue-boutons button {
+  padding: 0.8rem 1.8rem;
+  border: none;
+  border-radius: 4px;
+  background: var(--orange);
+  color: var(--noir);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .2s cubic-bezier(.22,.8,.3,1), filter .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+@media (hover: hover) {
+  .roue-boutons button:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 6px 18px rgba(224,105,43,.35); }
+}
+.roue-boutons button:active:not(:disabled) { transform: scale(.97); }
+.roue-boutons button:focus-visible { outline: 2px solid var(--blanc-casse); outline-offset: 3px; }
+.roue-boutons button:disabled { opacity: .4; cursor: not-allowed; }
+
+#roue-resultat {
+  min-height: 1.5em;
+  margin-top: 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--orange);
+}
+#roue-resultat.gain-commune { color: #19b75b; }
+#roue-resultat.gain-rare { color: #3188ff; }
+#roue-resultat.gain-légendaire { color: #f5c518; }
+.roue-info { min-height: 1.2em; margin-top: .4rem; color: #aaa; font-size: .95rem; }
+
+.roue-legende {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem 1.2rem;
+  margin-top: 1.2rem;
+  color: #ccc;
+  font-size: .9rem;
+}
+.roue-legende li { display: inline-flex; align-items: center; gap: .45rem; }
+.roue-legende i { width: .8rem; height: .8rem; border-radius: 50%; background: var(--c); }

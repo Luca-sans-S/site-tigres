@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les tigres</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="bugs.css">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preload" as="image" href="images/griffures.png" fetchpriority="high">
+</head>
+<body class="bugs">
+
+<header class="site-header">
+  <nav class="nav">
+    <div class="header-top">
+      <a href="classique.html" class="logo">
+        <img src="images/logo.png" alt="Les tigres" width="800" height="640" fetchpriority="high" decoding="async">
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="classique.html">Version classique</a></li>
+      <li><a href="sans_bug.html">Version sans les bugs visuels</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <section id="accueil" class="hero">
+    <img src="images/griffures.png" alt="Les tigres" class="hero-image" width="2146" height="733" fetchpriority="high" decoding="async">
+    <div class="en-deux">
+      <h1>Nuit de l'Info 2026</h1>
+      <h2>Equipe Les tigres</h2>
+      <h4>Explication</h4>
+      <p class="explication">Bienvenue, vous êtes le directeur du musée des tigres en 2026. Suite à un voyage en 2046, vous revenez parmi nous avec une connaissance des innovations futures et décidez donc de retracer les innovations entre 2006 et 2046 afin que le monde tourne bien. Vous devez compléter une collection de 31 cartes d'innovations et de moments marquants. Pour les débloquer, téléchargez le labyrinthe et le jeu en langage D pour trouver des codes à entrer ci-dessous, ou tentez votre chance au Blackjack et à la Roulette. Rassemblez les 30 premières cartes pour obtenir la carte spéciale Les Tigres !</p>
+      <h3>Labyrinthe : </h3>
+      <a href="downloads/laby_windows.exe" download>Télécharger la version Windows du labyrinthe</a>
+      <a href="downloads/laby_linux" download>Télécharger la version Linux du labyrinthe</a>
+      <h3>Jeu Langage D (exclusivement pour Linux) : </h3>
+      <a href="downloads/jeu_d.zip" download>Télécharger le programme fait en langage D</a>
+      
+      <form id="form-code" class="code-form">
+        <label for="code">Entre un code</label>
+        <input type="text" id="code" autocomplete="off" required>
+        <button type="submit">Valider</button>
+        <p id="erreur" role="alert"></p>
+      </form>
+      <div class="hero-actions" id="blackjack-acces">
+        <button type="button" class="tout-reset" id="btn-blackjack-site">Jouer au Blackjack</button>
+        <button type="button" class="tout-reset" id="btn-roulette-site">Jouer à la Roulette</button>
+      </div>
+    </div>
+  </section>
+  <section class="progression" id="progression">
+    <h2>Progression du joueur</h2>
+    <div class="tableau-progression">
+      <div class="tableau-ligne">
+        <strong>Table de Blackjack</strong>
+        <span id="table-blackjack-status">Débloquée</span>
+      </div>
+      <div class="tableau-ligne">
+        <strong>Roulette</strong>
+        <span id="table-roulette-status">Débloquée</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="collection" id="collection">
+    <h3>La collection du musée des tigres</h3>
+    <p class="collection-aide">Les cartes sont révélées lorsqu'elles sont obtenues. Les doublons sont impossibles.</p>
+    <div id="cartes" class="cartes"></div>
+    <button id="tout-debloquer" type="button" class="tout-reset">Tout débloquer</button>
+    <button id="reset" class="tout-reset" type="button">Réinitialiser ma collection</button>
+  </section>
+  <footer class="site-footer">
+    <div class="carte-wrapper">
+      <h3>Fait par Les tigres - Du 03 décembre 16h39 au 04 décembre 08h01</h3> 
+      
+    </div>
+    
+  </footer>
+
+  <script src="collection.js"></script>
+  <script src="galerie.js"></script>
+  <script src="main.js"></script>
+  <script src="bugs.js"></script>
+</body>
+</html>

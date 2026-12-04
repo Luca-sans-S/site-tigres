@@ -1,0 +1,62 @@
+/* Bugs visuels volontaires — uniquement sur index.html et classique.html (body.bugs).
+   sans_bug.html et les pages de jeux ne chargent pas ce fichier. */
+
+/* ---------- Bugs permanents (décalages) ---------- */
+.bugs .cartes > :nth-child(6n+2) { translate: 3px 7px; rotate: -1.4deg; }
+.bugs .cartes > :nth-child(9n+5) { translate: -5px -3px; rotate: 1.1deg; }
+.bugs .nav-links li:nth-child(2) { translate: 0 2px; rotate: -.8deg; }
+.bugs .hero h4 { translate: -6px 0; rotate: -2deg; }
+.bugs .progression .tableau-ligne:nth-child(2) strong { translate: 5px -2px; display: inline-block; }
+
+/* ---------- Bugs ponctuels (déclenchés par bugs.js) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Titre : décalage des couleurs + tranches qui sautent */
+  .bugs.b-titre .hero h1 { animation: bug-titre .55s steps(1, end) 1; }
+  @keyframes bug-titre {
+    0%   { transform: translate(-4px, 0) skewX(-6deg); text-shadow: -3px 0 #ff2d55, 3px 0 #00e5ff; clip-path: inset(10% 0 55% 0); }
+    22%  { transform: translate(5px, 1px); text-shadow: 3px 0 #ff2d55, -3px 0 #00e5ff; clip-path: inset(60% 0 8% 0); }
+    44%  { transform: translate(-2px, 0) skewX(4deg); text-shadow: -2px 0 #ff2d55, 2px 0 #00e5ff; clip-path: inset(30% 0 30% 0); }
+    66%  { transform: translate(3px, 0); text-shadow: 2px 0 #ff2d55, -2px 0 #00e5ff; clip-path: none; }
+    88%  { transform: none; text-shadow: none; clip-path: none; }
+  }
+
+  /* Image d'accueil : glissement + coupure */
+  .bugs.b-image .hero-image { animation: bug-image .65s steps(1, end) 1; }
+  @keyframes bug-image {
+    0%   { transform: translateX(-10px); filter: hue-rotate(60deg); }
+    30%  { transform: translateX(7px); filter: none; clip-path: inset(0 0 40% 0); }
+    60%  { transform: translateX(-3px); clip-path: none; }
+    85%  { transform: none; }
+  }
+
+  /* Logo : tremblement */
+  .bugs.b-logo .logo img { animation: bug-logo .4s steps(1, end) 1; }
+  @keyframes bug-logo {
+    0%   { transform: translateX(-6px) skewX(5deg); }
+    25%  { transform: translateX(8px); }
+    50%  { transform: translateX(-3px) skewX(-4deg); }
+    75%  { transform: translateX(2px); }
+  }
+
+  /* Bande de déchirure horizontale (inversion des couleurs sur une fine bande) */
+  .bugs::after {
+    content: "";
+    position: fixed;
+    left: 0; right: 0;
+    top: var(--tear-y, 40%);
+    height: 7px;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    -webkit-backdrop-filter: invert(1) hue-rotate(180deg);
+    backdrop-filter: invert(1) hue-rotate(180deg);
+  }
+  .bugs.b-tear::after { animation: bug-tear .45s steps(1, end) 1; }
+  @keyframes bug-tear {
+    0%   { opacity: 1; translate: -12px 0; }
+    30%  { opacity: 1; translate: 9px 0; height: 12px; }
+    60%  { opacity: 1; translate: -4px 0; height: 4px; }
+    85%  { opacity: 0; }
+  }
+}
